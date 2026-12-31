@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Refined Light Studio Workstation (Default) */
+    --cs-canvas: #E8EBF0;
+    --cs-panel: #F4F5F7;
+    --cs-panel-alt: #ECEEF2;
+    --cs-surface: #FAFBFD;
+    --cs-hover: #E6E9EF;
+    --cs-border: #D2D7E0;
+    --cs-border-subtle: #E1E4EB;
+    --cs-text: #181C24;
+    --cs-text-secondary: #3C4350;
+    --cs-text-muted: #5F6776;
+    --cs-accent: #2563EB;
+    --cs-accent-hover: #1D4ED8;
+    --cs-accent-soft: rgba(37, 99, 235, 0.10);
+    --cs-accent-border: rgba(37, 99, 235, 0.32);
+    --cs-danger: #DC2626;
+    --cs-warn: #B45309;
+    --cs-ok: #15803D;
+    --cs-shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --cs-shadow-modal: 0 18px 48px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+    --cs-scrollbar: rgba(95, 103, 118, 0.28);
+    --cs-scrollbar-hover: rgba(95, 103, 118, 0.48);
+  }
+
+  .dark {
+    /* Optional Dark Studio Workstation */
+    --cs-canvas: #14161B;
+    --cs-panel: #1C1F26;
+    --cs-panel-alt: #22262E;
+    --cs-surface: #282C35;
+    --cs-hover: #303540;
+    --cs-border: #333844;
+    --cs-border-subtle: #282C36;
+    --cs-text: #E9ECF2;
+    --cs-text-secondary: #C5CBD6;
+    --cs-text-muted: #8F97A6;
+    --cs-accent: #3B82F6;
+    --cs-accent-hover: #2563EB;
+    --cs-accent-soft: rgba(59, 130, 246, 0.16);
+    --cs-accent-border: rgba(59, 130, 246, 0.42);
+    --cs-danger: #EF4444;
+    --cs-warn: #F59E0B;
+    --cs-ok: #22C55E;
+    --cs-shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --cs-shadow-modal: 0 20px 52px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --cs-scrollbar: rgba(143, 151, 166, 0.26);
+    --cs-scrollbar-hover: rgba(143, 151, 166, 0.45);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--cs-canvas);
+    color: var(--cs-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clear accessible focus ring for keyboard-driven desktop workflows */
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--cs-accent);
+    outline-offset: 1px;
+  }
+
+  /* Quiet studio scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cs-scrollbar);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--cs-scrollbar-hover);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.45;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--cs-accent);
+  }
+}
+
+.cs-panel {
+  background-color: var(--cs-panel);
+  border-color: var(--cs-border);
+}
+
+.cs-panel-alt {
+  background-color: var(--cs-panel-alt);
+  border-color: var(--cs-border);
+}
+
+.cs-surface {
+  background-color: var(--cs-surface);
+  border-color: var(--cs-border);
+}
+
+.cs-hover:hover {
+  background-color: var(--cs-hover);
+}
+
+.cs-canvas-bg {
+  background-color: var(--cs-canvas);
+}
+
+.cs-text {
+  color: var(--cs-text);
+}
+
+.cs-text-secondary {
+  color: var(--cs-text-secondary);
+}
+
+.cs-text-muted {
+  color: var(--cs-text-muted);
+}
+
+.cs-border {
+  border-color: var(--cs-border);
+}
+
+.cs-border-subtle {
+  border-color: var(--cs-border-subtle);
+}
+
+.cs-accent-bg {
+  background-color: var(--cs-accent);
+}
+
+.cs-accent-bg:hover {
+  background-color: var(--cs-accent-hover);
+}
+
+.cs-accent-text {
+  color: var(--cs-accent);
+}
+
+.cs-accent-soft {
+  background-color: var(--cs-accent-soft);
+}
+
+.cs-shadow-panel {
+  box-shadow: var(--cs-shadow-panel);
+}
+
+.cs-shadow-modal {
+  box-shadow: var(--cs-shadow-modal);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--cs-border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cs-accent);
+  cursor: pointer;
+  border: 2px solid var(--cs-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+}
+
+.cs-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cs-accent);
+  cursor: pointer;
+  border: 2px solid var(--cs-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+}
+
+.cs-control {
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

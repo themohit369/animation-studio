@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation Studio</title>
+    <meta name="description" content="A local-first desktop animation workstation featuring 2D frame-by-frame drawing, character rigging, 3D and hybrid staging, storyboard tools, audio waveforms, and a shared asset library." />
+    <meta property="og:title" content="Animation Studio" />
+    <meta property="og:description" content="A local-first desktop animation workstation featuring 2D frame-by-frame drawing, character rigging, 3D and hybrid staging, storyboard tools, audio waveforms, and a shared asset library." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var raw = localStorage.getItem('animation_studio_settings_v2');
+          var parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && parsed.theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+        } catch (e) {
+          root.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
